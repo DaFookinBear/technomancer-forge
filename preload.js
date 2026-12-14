@@ -51,3 +51,17 @@ window.addEventListener('DOMContentLoaded', () => {
     } else if (['current', 'available', 'error'].includes(data.event)) reset();
   });
 });
+
+/* Load the optional Cyber Arcane visual layer without altering existing UI events. */
+window.addEventListener('DOMContentLoaded', () => {
+  if (document.getElementById('cyberArcaneTheme')) return;
+  const link = document.createElement('link');
+  link.id = 'cyberArcaneTheme';
+  link.rel = 'stylesheet';
+  link.href = './cyber-arcane.css';
+  document.head.appendChild(link);
+  const orb = document.createElement('div');
+  orb.className = 'cyber-arcane-orb';
+  orb.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(orb);
+});
