@@ -1,0 +1,55 @@
+{
+  "name": "technomancer-forge",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Technomancer Forge offline desktop application",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:windows": "electron-builder --win nsis --x64",
+    "release:windows": "electron-builder --win nsis --x64 --publish always",
+    "configure:github": "node scripts/configure-github.js"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0",
+    "electron-updater": "^6.6.2"
+  },
+  "build": {
+    "appId": "com.technomancer.forge",
+    "productName": "Technomancer Forge",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "DaFookinBear",
+        "repo": "technomancer-forge",
+        "releaseType": "release"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+Technomancer Forge 1.1.0 - Version & Updates settings panel.
+Manual updates only; no update server or auto-update configured.
+Existing storage keys and application identity preserved.
+
+Version 1.2.0: Added Windows desktop update checks, download progress, release notes, and restart-to-install workflow. Requires publishing configuration.
