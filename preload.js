@@ -65,3 +65,23 @@ window.addEventListener('DOMContentLoaded', () => {
   orb.setAttribute('aria-hidden', 'true');
   document.body.appendChild(orb);
 });
+
+/* Independent updater feedback: make network failures visible next to Check Updates. */
+window.addEventListener('DOMContentLoaded', () => {
+  const check = document.getElementById('desktopCheckUpdate');
+  if (!check) return;
+  const feedback = document.createElement('div');
+  feedback.id = 'cyberUpdateFeedback';
+  feedback.setAttribute('role','status');
+  feedback.setAttribute('aria-live','polite');
+  feedback.style.cssText = 'margin:8px 0;font-size:12px;color:#f4c7ff;white-space:normal;max-width:480px';
+  check.insertAdjacentElement('afterend', feedback);
+  ipcRenderer.on('forge:update-status', (_event,data) => {
+    if(data.event==='checking') feedback.textContent='Contacting GitHub Releases… (up to 30 seconds)';
+    else if(data.event==='current') feedback.textContent='You are using the latest available published version.';
+    else if(data.event==='available') feedback.textContent='Update available: v'+data.version;
+    else if(data.event==='progress') feedback.textContent='Downloading update: '+Math.round(data.percent||0)+'%';
+    else if(data.event==='downloaded') feedback.textContent='Update downloaded. Ready to install.';
+    else if(data.event==='error') feedback.textContent='Update check failed: '+(data.message||'Unknown error');
+  });
+});
