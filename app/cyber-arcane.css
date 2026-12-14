@@ -1,0 +1,18 @@
+/* Cyber Arcane — progressive desktop skin; no app behavior is replaced. */
+:root{color-scheme:dark;--cyber-bg:#090613;--cyber-panel:#170d2a;--cyber-violet:#a44dff;--cyber-pink:#ff3db8;--cyber-cyan:#24e6f2;--cyber-text:#f5eaff}
+html{background:var(--cyber-bg)!important}
+body{background:radial-gradient(ellipse at 85% 0%,rgba(151,54,255,.17),transparent 48%),radial-gradient(ellipse at 5% 100%,rgba(255,61,184,.09),transparent 42%),var(--cyber-bg)!important;color:var(--cyber-text);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(164,77,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(164,77,255,.025) 1px,transparent 1px);background-size:44px 44px;animation:cyberDrift 24s linear infinite}
+body>*{position:relative}
+button,.btn,[role=button],input[type=button],input[type=submit]{transition:box-shadow .22s ease,transform .22s ease,border-color .22s ease,filter .22s ease}
+button:hover,.btn:hover,[role=button]:hover{box-shadow:0 0 16px rgba(164,77,255,.35);filter:brightness(1.12)}
+button:active,.btn:active{transform:translateY(1px)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyber-cyan)!important;outline-offset:3px}
+input,textarea,select{accent-color:var(--cyber-violet)}
+::selection{background:#9d4edd;color:white}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:linear-gradient(var(--cyber-violet),var(--cyber-pink));border-radius:12px}::-webkit-scrollbar-track{background:#10091d}
+#desktopUpdateProgressBar{background:linear-gradient(90deg,var(--cyber-violet),var(--cyber-pink),var(--cyber-cyan))!important;box-shadow:0 0 14px rgba(164,77,255,.6)}
+.cyber-arcane-orb{position:fixed;right:-110px;top:-120px;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(171,59,255,.16),transparent 68%);animation:cyberPulse 8s ease-in-out infinite alternate}
+@keyframes cyberDrift{to{background-position:44px 44px}}
+@keyframes cyberPulse{to{opacity:.4;transform:scale(1.25)}}
+@media(prefers-reduced-motion:reduce){body:before,.cyber-arcane-orb{animation:none!important}button,.btn,[role=button]{transition:none!important}}
