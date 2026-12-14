@@ -21,6 +21,15 @@ jobs:
           if ('${{ github.ref_type }}' -eq 'tag' -and '${{ github.ref_name }}' -ne "v$version") { throw "Tag must be v$version" }
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Build Windows installer
+        run: npm run build:windows
+      - name: Verify updater is packaged
+        shell: pwsh
+        run: |
+          $asar = 'dist/win-unpacked/resources/app.asar'
+          if (!(Test-Path $asar)) { throw 'Missing packaged app.asar' }
+          $entries = npx --yes @electron/asar list $asar
+          if (!($entries | Select-String -SimpleMatch 'node_modules/electron-updater/package.json')) { throw 'electron-updater is missing from packaged app.asar' }
       - name: Publish Windows installer and update metadata
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
