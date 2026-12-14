@@ -1,6 +1,6 @@
 {
   "name": "technomancer-forge",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "Technomancer Forge offline desktop application",
   "main": "main.js",
@@ -12,8 +12,7 @@
   },
   "devDependencies": {
     "electron": "^35.0.0",
-    "electron-builder": "^26.0.0",
-    "electron-updater": "^6.6.2"
+    "electron-builder": "^26.0.0"
   },
   "build": {
     "appId": "com.technomancer.forge",
@@ -51,5 +50,8 @@
         "releaseType": "release"
       }
     ]
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2"
   }
 }
