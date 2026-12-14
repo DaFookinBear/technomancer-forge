@@ -6,7 +6,7 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build:windows": "electron-builder --win nsis --x64",
+    "build:windows": "electron-builder --win nsis --x64 --publish never",
     "release:windows": "electron-builder --win nsis --x64 --publish always",
     "configure:github": "node scripts/configure-github.js"
   },
