@@ -28,8 +28,14 @@ jobs:
         run: |
           $asar = 'dist/win-unpacked/resources/app.asar'
           if (!(Test-Path $asar)) { throw 'Missing packaged app.asar' }
-          $entries = npx --yes @electron/asar list $asar
-          if (!($entries | Select-String -SimpleMatch 'node_modules/electron-updater/package.json')) { throw 'electron-updater is missing from packaged app.asar' }
+          $entries = @(npx --no-install @electron/asar list $asar)
+          $matches = @($entries | Where-Object { $_ -match '[\\/]node_modules[\\/]electron-updater[\\/]package\.json$' })
+          Write-Host "electron-updater package entries: $($matches.Count)"
+          if ($matches.Count -eq 0) {
+            Write-Host 'Packaged updater-related entries:'
+            $entries | Where-Object { $_ -match 'updater|node_modules' } | Select-Object -First 40 | ForEach-Object { Write-Host $_ }
+            throw 'electron-updater is missing from packaged app.asar'
+          }
       - name: Publish Windows installer and update metadata
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
