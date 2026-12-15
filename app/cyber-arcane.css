@@ -1,0 +1,47 @@
+/* Cyber Arcane — progressive desktop skin; no app behavior is replaced. */
+:root{color-scheme:dark;--cyber-bg:#090613;--cyber-panel:#170d2a;--cyber-violet:#a44dff;--cyber-pink:#ff3db8;--cyber-cyan:#24e6f2;--cyber-text:#f5eaff}
+html{background:var(--cyber-bg)!important}
+body{background:radial-gradient(ellipse at 85% 0%,rgba(151,54,255,.17),transparent 48%),radial-gradient(ellipse at 5% 100%,rgba(255,61,184,.09),transparent 42%),var(--cyber-bg)!important;color:var(--cyber-text);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(164,77,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(164,77,255,.025) 1px,transparent 1px);background-size:44px 44px;animation:cyberDrift 24s linear infinite}
+body>*{position:relative}
+button,.btn,[role=button],input[type=button],input[type=submit]{transition:box-shadow .22s ease,transform .22s ease,border-color .22s ease,filter .22s ease}
+button:hover,.btn:hover,[role=button]:hover{box-shadow:0 0 16px rgba(164,77,255,.35);filter:brightness(1.12)}
+button:active,.btn:active{transform:translateY(1px)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyber-cyan)!important;outline-offset:3px}
+input,textarea,select{accent-color:var(--cyber-violet)}
+::selection{background:#9d4edd;color:white}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:linear-gradient(var(--cyber-violet),var(--cyber-pink));border-radius:12px}::-webkit-scrollbar-track{background:#10091d}
+#desktopUpdateProgressBar{background:linear-gradient(90deg,var(--cyber-violet),var(--cyber-pink),var(--cyber-cyan))!important;box-shadow:0 0 14px rgba(164,77,255,.6)}
+.cyber-arcane-orb{position:fixed;right:-110px;top:-120px;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(171,59,255,.16),transparent 68%);animation:cyberPulse 8s ease-in-out infinite alternate}
+@keyframes cyberDrift{to{background-position:44px 44px}}
+@keyframes cyberPulse{to{opacity:.4;transform:scale(1.25)}}
+@media(prefers-reduced-motion:reduce){body:before,.cyber-arcane-orb{animation:none!important}button,.btn,[role=button]{transition:none!important}}
+
+/* Full shell treatment layered over the original Grimoire layout and behaviors. */
+:root{--bg:#090613;--panel:#170d2a;--panel2:#211335;--line:#75449c;--accent:#c06aff;--text:#f5eaff;--muted:#bda9d3}
+.shell{isolation:isolate;position:relative;z-index:1}
+aside{background:linear-gradient(180deg,#160c2b 0%,#0b0819 100%)!important;border-right:1px solid #a44dff77!important;box-shadow:7px 0 35px #8b35e51a!important}
+.brand{color:#f7e2ff!important;text-shadow:0 0 15px #b14cffaa!important}
+.brand:before{background:linear-gradient(135deg,#5c248e,#23103c);border-color:#d27bff!important;box-shadow:0 0 20px #a44dff66!important}
+nav button{border-radius:12px!important}
+nav button:hover{background:linear-gradient(90deg,#562475aa,#28133799)!important;border-color:#a44dff77!important}
+nav button.active{background:linear-gradient(95deg,#7830b9aa,#3b174e99)!important;border-color:#d26cff!important;box-shadow:inset 3px 0 #ff3db8,0 0 20px #a44dff44!important}
+nav button.active .navicon{color:#ff83d1!important}
+main{width:100%;max-width:1510px}
+.cyber-topbar{background:linear-gradient(90deg,#1b1032d9,#100e24e0)!important;border-color:#9e4ce577!important;box-shadow:0 0 20px #a44dff19}
+.panel{background:linear-gradient(145deg,#211235f0,#100b23f5)!important;border-color:#8b4cba99!important;box-shadow:0 8px 32px #0007,inset 0 1px #e3b4ff1b!important;backdrop-filter:blur(10px)}
+.panel:before{background:linear-gradient(90deg,#ff3db8,#a44dff,#24e6f2)!important;box-shadow:0 0 12px #ff3db8aa!important}
+.panel:hover{border-color:#b263dfaa!important}
+h1{color:#fff1ff!important;text-shadow:0 0 22px #c052ff55!important}
+h2{color:#f0ceff!important}
+.eyebrow,.dashboard-stat{color:#e2a3ff!important}
+.preview,.hero-art{border-color:#a44dff99!important;box-shadow:inset 0 0 32px #9d4edd1a,0 0 18px #9d4edd18!important}
+button.primary{background:linear-gradient(110deg,#7928ca,#b342df 60%,#db40a5)!important;border-color:#e58eff!important;box-shadow:0 0 18px #ae43e755!important}
+button.primary:hover{box-shadow:0 0 24px #d94bd977!important}
+input:not([type=checkbox]):not([type=range]),textarea,select{background:#100b21!important;border-color:#75499a!important;color:#f5eaff!important}
+input:focus,textarea:focus,select:focus{border-color:#24e6f2!important}
+.pill{background:#49215d!important;color:#ffc3ed!important;border:1px solid #a44dff55}
+.subnav button.active{background:linear-gradient(110deg,#7134bd,#a43bb1)!important}
+.cardface{border-color:#b25bed!important;box-shadow:0 0 17px #a44dff33!important}
+.toast{background:#2c1447!important;border-color:#e26cff!important;box-shadow:0 0 26px #a44dff55!important}
+@media(prefers-reduced-motion:reduce){.page.active,.floating-runes span,.cardface.flip,.cardface.deal{animation:none!important}}
